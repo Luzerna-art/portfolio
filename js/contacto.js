@@ -30,7 +30,7 @@ selectTool('Procreate');
   jarButton.type='button';
   jarButton.className='light-jar-button';
   jarButton.setAttribute('aria-label','Atrapar una luz');
-  jarButton.innerHTML=`<img class="light-jar-image" src="assets/juego/tarro.svg" alt="" draggable="false"><span class="light-jar-fallback" aria-hidden="true"><svg viewBox="0 0 90 120" xmlns="http://www.w3.org/2000/svg"><path d="M25 12h40v9H25zM29 21v8c-9 7-14 17-14 29v42c0 7 6 12 13 12h34c7 0 13-5 13-12V58c0-12-5-22-14-29v-8" fill="none" stroke="#E8E4DC" stroke-width="1.5"/><path d="M17 61h56" fill="none" stroke="#E8E4DC" stroke-width="1" opacity=".55"/></svg></span><span class="light-jar-dots" aria-hidden="true"></span>`;
+  jarButton.innerHTML=`<span class="light-jar-placeholder" aria-hidden="true">assets/juego/<br>tarro.svg</span><span class="light-jar-dots" aria-hidden="true"></span>`;
   const counter=document.createElement('span');
   counter.className='light-jar-counter';
   counter.setAttribute('aria-live','polite');
@@ -44,11 +44,6 @@ selectTool('Procreate');
   jar.append(jarButton,counter,release);
   game.append(field,jar);
   page.append(game);
-
-  const jarImage=jarButton.querySelector('.light-jar-image');
-  const fallback=jarButton.querySelector('.light-jar-fallback');
-  jarImage.addEventListener('error',()=>{jarImage.hidden=true;fallback.hidden=false;});
-  fallback.hidden=true;
 
   let total=mobile.matches?TOTAL_MOBILE:TOTAL_DESKTOP;
   let caught=0;
